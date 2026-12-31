@@ -179,7 +179,14 @@
       return i >= 0;
     };
     addEventListener('hashchange', route);
-    $('words').addEventListener('click', stop);
+    // Choosing a word replaces the address instead of adding to the history, so Back leaves the page and a return from a work keeps the word.
+    const choose = i => { stop(); show(i); history.replaceState(null, '', words[i].hash); };
+    $('words').addEventListener('click', e => {
+      const i = words.indexOf(e.target);
+      if (i < 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      choose(i);
+    });
     // A word reached by keyboard moves to the sentence, so it is never hidden outside the window.
     $('words').addEventListener('focusin', e => { stop(); show(words.indexOf(e.target)); });
 
@@ -197,9 +204,7 @@
       held = true;
       sum += e.deltaY * (e.deltaMode === 1 ? 20 : 1);
       if (words[next] && Math.abs(sum) >= 40 && t - stepped > 320) {
-        show(next);
-        // Keeps the address on the current word, so clicking an earlier word still changes it.
-        history.replaceState(null, '', words[next].hash);
+        choose(next);
         sum = 0;
         stepped = t;
       }
