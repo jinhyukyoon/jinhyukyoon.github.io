@@ -42,71 +42,175 @@
 </head>
 
 <body class="home">
-  <header id="top" class="wrap top">
-    <a class="name big" href="./">Jinhyuk Yoon</a>
-    <nav>
-      <a href="#work">work</a>
-      <a href="#archive">archive</a>
-      <a href="#contact">contact</a>
-    </nav>
+  <header class="cover" id="contact">
+    <div id="photos">
+      <img class="on" src="./img/carbonsix_t.jpg" alt="">
+      <img src="./img/stark_lineup.jpg" alt="">
+      <img src="./img/toh2023_t.jpg" alt="">
+      <img src="./work/stark/img/stark_1.png" alt="">
+      <img src="./img/tedx_t.jpg" alt="">
+    </div>
+    <div class="frame">
+      <nav>
+        <a id="mail" href="#contact">e-mail</a><script>document.getElementById('mail').href = ['mailto', ':jinhyuk.a.yoon', '\x40gmail.com'].join('');</script>
+        <a href="https://www.linkedin.com/in/jinhyukyoon/" target="_blank" rel="noopener">linkedin</a>
+      </nav>
+      <div class="say">
+        <h1><i>I'm</i> Jinhyuk Yoon <i>who works on</i></h1>
+        <div class="window" id="window">
+        <ul id="words">
+          <li><a href="#robotics" data-works="sigmakit stark cable" aria-current="true">robotics</a></li>
+          <li><a href="#architecture" data-works="sigmakit stark">system architecture</a></li>
+          <li><a href="#haptics" data-works="cable buttons">haptics</a></li>
+          <li><a href="#teleoperation" data-works="stark sigmakit">teleoperation</a></li>
+          <li><a href="#interaction" data-works="cable buttons torque science entropy picture tedx">interaction</a></li>
+        </ul>
+        </div>
+      </div>
+    </div>
   </header>
 
-  <main>
-  <section class="wrap intro">
-    <p class="lead">A robotics engineer at <a class="ul" href="https://www.carbon6robotics.com/" target="_blank" rel="noopener">CarbonSix</a>,<br>building robot systems and architecture with people.</p>
-  </section>
-
-  <section id="work" class="wrap">
-    <div class="work">
-      <div class="pic"><img src="./img/carbonsix_t.jpg" alt=""></div>
-      <div>
-        <div class="mute year-line">2026 - present</div>
-        <h2 class="title">SigmaKit</h2>
-        <p class="mute sub">Physical AI for manufacturing automation</p>
+  <!-- Every work is written here once, so it stays readable without the script below. The script shows the works of the current word. -->
+  <main class="frame grid" id="work">
+    <div class="work" data-work="sigmakit">
+      <div class="pic"><img src="./img/carbonsix_t.jpg" alt="" loading="lazy"></div>
+      <div class="cap">
+        <h2>SigmaKit</h2>
+        <span class="mute">2026 - present</span>
+        <p class="mute">Physical AI for manufacturing automation</p>
       </div>
     </div>
-    <a class="work" href="./work/stark/">
-      <div class="pic"><img src="./img/stark_lineup.jpg" alt=""></div>
-      <div>
-        <div class="mute year-line">2022 - 2026</div>
-        <h2 class="title">Stark</h2>
-        <p class="mute sub">A laparoscopic telesurgical robotic system</p>
+    <a class="work" data-work="stark" href="./work/stark/">
+      <div class="pic"><img src="./img/stark_lineup.jpg" alt="" loading="lazy"></div>
+      <div class="cap">
+        <h2>Stark</h2>
+        <span class="mute">2022 - 2026</span>
+        <p class="mute">A laparoscopic telesurgical robotic system</p>
       </div>
     </a>
-    <a class="work" href="./work/toh2023/">
-      <div class="pic"><img src="./img/toh2023_t.jpg" alt=""></div>
-      <div>
-        <div class="mute year-line">2020 - 2021</div>
-        <h2 class="title">Cable-driven Haptic Interface</h2>
-        <p class="mute sub">Maximum workspace and comparative study</p>
+    <a class="work" data-work="cable" href="./work/toh2023/">
+      <div class="pic"><img src="./img/toh2023_t.jpg" alt="" loading="lazy"></div>
+      <div class="cap">
+        <h2>Cable-driven Haptic Interface</h2>
+        <span class="mute">2020 - 2021</span>
+        <p class="mute">Maximum workspace and comparative study</p>
       </div>
     </a>
-  </section>
-
-  <section id="archive" class="wrap">
-    <h2>Archive</h2>
-    <div class="arch">
-      <a class="arow" href="./work/uist2020/"><span>Augmenting Physical Buttons</span><span class="mute">2019</span></a>
-      <a class="arow" href="./work/interactive_torque_designer/"><span>Interactive Torque Designer</span><span class="mute">2019</span></a>
-      <a class="arow" href="./work/science_communication/"><span>Science Communication</span><span class="mute">2016 - 2020</span></a>
-      <a class="arow" href="./work/entropy/"><span>Entropy</span><span class="mute">2017</span></a>
-      <a class="arow" href="./work/picture_science/"><span>Picture Science Project</span><span class="mute">2016</span></a>
-      <a class="arow" href="./work/tedx/"><span>TEDxPOSTECH</span><span class="mute">2014 - 2015</span></a>
-    </div>
-  </section>
+    <a class="work" data-work="buttons" href="./work/uist2020/">
+      <div class="pic contain"><img src="./img/uist2022_t.png" alt="" loading="lazy"></div>
+      <div class="cap">
+        <h2>Augmenting Physical Buttons</h2>
+        <span class="mute">2019</span>
+        <p class="mute">Programmable feels with vibrotactile feedback</p>
+      </div>
+    </a>
+    <a class="work" data-work="torque" href="./work/interactive_torque_designer/">
+      <div class="pic contain"><img src="./img/samsung_t.jpg" alt="" loading="lazy"></div>
+      <div class="cap">
+        <h2>Interactive Torque Designer</h2>
+        <span class="mute">2019</span>
+        <p class="mute">Dynamic analysis through graphic interaction</p>
+      </div>
+    </a>
+    <a class="work" data-work="science" href="./work/science_communication/">
+      <div class="pic"><img src="./img/sc_t.png" alt="" loading="lazy"></div>
+      <div class="cap">
+        <h2>Science Communication</h2>
+        <span class="mute">2016 - 2020</span>
+        <p class="mute">Public speech and on-stage content</p>
+      </div>
+    </a>
+    <a class="work" data-work="entropy" href="./work/entropy/">
+      <div class="pic"><img src="./img/entropy_t.jpg" alt="" loading="lazy"></div>
+      <div class="cap">
+        <h2>Entropy</h2>
+        <span class="mute">2017</span>
+        <p class="mute">Video art metaphor for entropy</p>
+      </div>
+    </a>
+    <a class="work" data-work="picture" href="./work/picture_science/">
+      <div class="pic"><img src="./img/karts_t.jpg" alt="" loading="lazy"></div>
+      <div class="cap">
+        <h2>Picture Science Project</h2>
+        <span class="mute">2016</span>
+        <p class="mute">Science with drawing and hands-on activity</p>
+      </div>
+    </a>
+    <a class="work" data-work="tedx" href="./work/tedx/">
+      <div class="pic"><img src="./img/tedx_t.jpg" alt="" loading="lazy"></div>
+      <div class="cap">
+        <h2>TEDxPOSTECH</h2>
+        <span class="mute">2014 - 2015</span>
+        <p class="mute">Talk conference on the campus</p>
+      </div>
+    </a>
   </main>
 
-  <footer id="contact" class="wrap foot">
-    <span class="name">Jinhyuk Yoon</span>
-    <nav>
-      <a class="ul" id="mail" href="#contact">e-mail</a><script>document.getElementById('mail').href = ['mailto', ':jinhyuk.a.yoon', '\x40gmail.com'].join('');</script>
-      <a class="ul" href="https://www.linkedin.com/in/jinhyukyoon/" target="_blank" rel="noopener">linkedin</a>
-    </nav>
-  </footer>
+  <script>
+  {
+    const $ = id => document.getElementById(id);
+    const words = [...document.querySelectorAll('#words a')];
+    const photos = [...document.querySelectorAll('#photos img')];
+    const works = [...document.querySelectorAll('[data-work]')];
+    let at = -1, timer = 0;
 
-  <div class="fab">
-    <a href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg></a>
-  </div>
+    const show = i => {
+      if (i === at) return;
+      at = i;
+      $('words').style.setProperty('--i', i);
+      words.forEach((a, n) => n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+      photos.forEach((p, n) => p.classList.toggle('on', n === i));
+      const keys = words[i].dataset.works.split(' ');
+      works.forEach(w => w.hidden = !keys.includes(w.dataset.work));
+      // The works follow the order written on the word.
+      $('work').append(...keys.map(k => works.find(w => w.dataset.work === k)));
+    };
+
+    // The words advance only while the first screen is untouched, so works never change under a reader.
+    const stop = () => { clearInterval(timer); timer = 0; };
+    addEventListener('scroll', () => { if (timer && scrollY > 60) stop(); }, { passive: true });
+
+    const route = () => {
+      const key = location.hash.slice(1);
+      // The detail pages link to #archive. Those works are all under interaction.
+      const i = words.findIndex(a => a.hash === '#' + (key === 'archive' ? 'interaction' : key));
+      if (i >= 0) { stop(); show(i); }
+      if (key === 'archive') $('work').scrollIntoView();
+      return i >= 0;
+    };
+    addEventListener('hashchange', route);
+    $('words').addEventListener('click', stop);
+    // A word reached by keyboard moves to the sentence, so it is never hidden outside the window.
+    $('words').addEventListener('focusin', e => { stop(); show(words.indexOf(e.target)); });
+
+    // Scrolling over the window steps through the words. Elsewhere, and past the first or last word, the page scrolls.
+    let sum = 0, last = 0, stepped = 0, held = false;
+    $('window').addEventListener('wheel', e => {
+      if (e.ctrlKey || scrollY > 60 || innerWidth <= 760) return;
+      const t = e.timeStamp, step = Math.sign(e.deltaY), next = at + step;
+      if (t - last > 250) { sum = 0; held = false; }
+      last = t;
+      if (!step || !words[next] && !held) return;
+      // One long swipe ends at the last word instead of running on into the page.
+      e.preventDefault();
+      stop();
+      held = true;
+      sum += e.deltaY * (e.deltaMode === 1 ? 20 : 1);
+      if (words[next] && Math.abs(sum) >= 40 && t - stepped > 320) {
+        show(next);
+        // Keeps the address on the current word, so clicking an earlier word still changes it.
+        history.replaceState(null, '', words[next].hash);
+        sum = 0;
+        stepped = t;
+      }
+    }, { passive: false });
+
+    if (!route()) {
+      show(0);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show((at + 1) % words.length), 3200);
+    }
+  }
+  </script>
 </body>
 
 </html>

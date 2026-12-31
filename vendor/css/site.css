@@ -1,4 +1,4 @@
-/* The whole site look: Jost 300 on white, one 976 px column, home rows and detail sections.
+/* The whole site look: Jost 300 on white, a photo and a two-column grid on the home, one 976 px column on the detail pages.
    Values follow the "B · Quiet" and "B · Stark detail" boards of the design canvas. */
 
 html { scroll-behavior: smooth; }
@@ -17,28 +17,43 @@ h1, h2 { margin: 0; font-weight: 400; }
 .big { font-size: clamp(3.2rem, 7.4vw, 6.6rem); line-height: 1; letter-spacing: -.03em; }
 .foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 150px; padding-bottom: 50px; font-size: 1.15rem; }
 .foot .name { font-weight: 400; }
-.home .foot { padding-top: 170px; }
 .lead { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.05rem); line-height: 1.4; }
 
-/* home */
-.intro { padding-top: 110px; padding-bottom: 170px; }
-.intro .lead { max-width: 46rem; }
-#work { display: flex; flex-direction: column; gap: 120px; }
-.work { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 3.5rem; align-items: center; }
+/* home, one photo per word with one sentence on top */
+.home { line-height: 1.5; font-size: 1.0625rem; overflow-x: clip; }
+.frame { box-sizing: border-box; max-width: 1360px; margin: 0 auto; padding-left: 48px; padding-right: 48px; }
+.cover { position: relative; height: min(80svh, 860px); min-height: 520px; background: #111; color: #fff; overflow: hidden; }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s; }
+.cover img.on { opacity: 1; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .72), rgba(0, 0, 0, .5) 60%, rgba(0, 0, 0, .28)); }
+.cover .frame { position: relative; z-index: 1; height: 100%; }
+.cover nav { position: absolute; top: 34px; right: 48px; display: flex; gap: 2.2rem; font-size: 1.1rem; }
+.cover a:focus-visible { outline: 2px solid #ff5a50; outline-offset: 3px; }
+.say { --line: 1.22; position: absolute; left: 48px; right: 48px; top: 46%; display: flex; gap: .32em; font-size: clamp(1.7rem, 3.9vw, 3.6rem); font-weight: 400; line-height: var(--line); letter-spacing: -.02em; }
+.say h1 { flex: none; font-size: 1em; white-space: nowrap; }
+/* Grey link words leave the name and the current word in white. */
+.say h1 i { font-style: normal; color: rgba(255, 255, 255, .62); }
+/* A fixed window with the sentence at its middle line, the only place where scrolling turns the words. */
+.window { --pad: calc(var(--line) * 1.8em); box-sizing: border-box; min-width: 0; width: 10.2em; height: calc(var(--line) * 4.6em); margin-top: calc(var(--pad) * -1); padding-top: var(--pad); overflow: clip; -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent); }
+/* The list slides so that the current word always finishes the sentence. */
+.say ul { margin: 0; padding: 0; list-style: none; transform: translateY(calc(var(--i, 0) * var(--line) * -1em)); transition: transform .7s cubic-bezier(.3, .8, .3, 1); }
+.say li a { display: block; white-space: nowrap; opacity: .42; transition: opacity .4s; }
+.say li a:hover { opacity: .85; }
+.say li a[aria-current] { opacity: 1; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 24px; padding-top: 56px; padding-bottom: 140px; }
 .pic { aspect-ratio: 3 / 2; background: #fff; overflow: hidden; }
 .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
 .pic.contain img { object-fit: contain; }
-.work .pic.contain img { padding: 6% 7%; box-sizing: border-box; }
+.work .pic.contain img { padding: 5%; box-sizing: border-box; }
 .work:hover .pic img { transform: scale(1.03); }
+.cap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.5rem; padding-top: .9rem; }
+.cap h2 { font-size: 1.5rem; line-height: 1.25; }
+.cap span { padding-top: .2rem; }
+.cap p { grid-column: 1 / -1; margin: 0; }
+
+/* year and title lines, and the rows of the Stark patent list */
 .year-line { font-size: .95rem; margin-bottom: .9rem; }
 .title { font-size: 2.1rem; line-height: 1.15; font-weight: 400; }
-/* Home work titles stay on one line at any width, sized to their own column. */
-.work > div:last-child { container-type: inline-size; }
-.work .title { white-space: nowrap; font-size: min(2.1rem, 7.8cqi); }
-.work .sub { margin: .8rem 0 0; font-size: 1.12rem; line-height: 1.5; }
-#archive { padding-top: 170px; }
-#archive h2 { margin: 0 0 1.6rem; font-size: 1.5rem; }
-.arch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; }
 .arow { display: flex; justify-content: space-between; gap: 1.5rem; padding: 1rem 0; border-top: 1px solid #e7e5e0; font-size: 1.08rem; }
 .arow .mute { white-space: nowrap; }
 
@@ -66,10 +81,10 @@ h1, h2 { margin: 0; font-weight: 400; }
 .figs.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .video { position: relative; aspect-ratio: 16 / 9; background: #fff; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-/* Paper links inside detail text, kept from the old look. Every text link shares the hover except home thumbnails, archive rows, the header name and the round buttons. */
+/* Paper links inside detail text, kept from the old look. Every text link shares the hover except home words and thumbnails, patent rows, the header name and the round buttons. */
 .hl { text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
-a:not(.work, .arow, .name, .fab a) { transition: background .12s; }
-a:not(.work, .arow, .name, .fab a):hover { background: rgba(215, 38, 30, .16); text-decoration: none; }
+a:not(.work, .say a, .arow, .name, .fab a) { transition: background .12s; }
+a:not(.work, .say a, .arow, .name, .fab a):hover { background: rgba(215, 38, 30, .16); text-decoration: none; }
 /* The link that opens the Stark patent list. The arrow shows whether the list is open. */
 .toggle::after { content: " \25BE"; }
 .toggle[aria-expanded="true"]::after { content: " \25B4"; }
@@ -95,8 +110,20 @@ a:not(.work, .arow, .name, .fab a):hover { background: rgba(215, 38, 30, .16); t
   .top nav { flex-direction: column; align-items: flex-end; gap: .3rem; padding-top: .35rem; }
   .side .title { font-size: 1.4rem; }
   .sec { padding-top: 80px; }
-  .work, .arch, .sec, .figs.two, .figs.three { grid-template-columns: 1fr; gap: 1.5rem; }
+  .grid, .sec, .figs.two, .figs.three { grid-template-columns: 1fr; gap: 1.5rem; }
   /* Tall photo pairs stay side by side even on a phone. */
   .figs.two.tall { grid-template-columns: 1fr 1fr; gap: .8rem; }
   .sec > .body { grid-column: auto; }
+  /* On a phone every word is listed under the sentence and tapped. */
+  .frame { padding-left: 20px; padding-right: 20px; }
+  .cover nav { right: 20px; top: 22px; gap: 1.4rem; }
+  .say { left: 20px; right: 20px; top: 27%; display: block; font-size: min(2.5rem, 10.4vw); }
+  .say h1 { white-space: normal; }
+  .say h1 i:last-child { display: block; }
+  .window { width: auto; height: auto; margin: 0; padding: 0; -webkit-mask-image: none; mask-image: none; }
+  .say ul { transform: none; padding-top: .35em; }
+  .grid { gap: 40px; padding-top: 32px; padding-bottom: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home * { transition: none !important; }
 }
